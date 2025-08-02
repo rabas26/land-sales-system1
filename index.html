@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة بيع الأراضي</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts - Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-map-marked-alt fa-3x mb-3"></i>
+                <h3>نظام إدارة بيع الأراضي</h3>
+                <p class="mb-0">نظام متطور وشامل لإدارة الأراضي والمبيعات</p>
+            </div>
+            
+            <div class="login-body">
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-user"></i>
+                            اسم المستخدم
+                        </label>
+                        <input type="text" class="form-control" id="username" value="admin" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock"></i>
+                            كلمة المرور
+                        </label>
+                        <input type="password" class="form-control" id="password" value="admin123" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-login">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </button>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <small class="text-muted">
+                        المستخدم الافتراضي: admin | كلمة المرور: admin123
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الواجهة الرئيسية -->
+    <div id="mainApp" class="main-app d-none">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Sidebar -->
+                <nav class="col-md-3 col-lg-2 d-md-block sidebar">
+                    <div class="position-sticky pt-3">
+                        <div class="text-center mb-4">
+                            <h4 class="navbar-brand">
+                                <i class="fas fa-map-marked-alt"></i>
+                                نظام الأراضي
+                            </h4>
+                        </div>
+                        
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#" onclick="showSection('dashboard')">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    لوحة التحكم
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('lands')">
+                                    <i class="fas fa-map"></i>
+                                    إدارة الأراضي
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('plots')">
+                                    <i class="fas fa-th-large"></i>
+                                    إدارة القطع
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('customers')">
+                                    <i class="fas fa-users"></i>
+                                    إدارة العملاء
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('sales')">
+                                    <i class="fas fa-handshake"></i>
+                                    إدارة المبيعات
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('expenses')">
+                                    <i class="fas fa-receipt"></i>
+                                    إدارة المصروفات
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('reports')">
+                                    <i class="fas fa-chart-bar"></i>
+                                    التقارير
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="showSection('maps')">
+                                    <i class="fas fa-globe"></i>
+                                    الخرائط والمخططات
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="advancedFeatures.showBackupManager()">
+                                    <i class="fas fa-shield-alt"></i>
+                                    النسخ الاحتياطية
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" onclick="advancedFeatures.showSystemSettings()">
+                                    <i class="fas fa-cog"></i>
+                                    إعدادات النظام
+                                </a>
+                            </li>
+                            <li class="nav-item mt-3">
+                                <a class="nav-link" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    تسجيل الخروج
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+                
+                <!-- المحتوى الرئيسي -->
+                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                    <div class="main-content">
+                        <!-- لوحة التحكم -->
+                        <div id="dashboard" class="section active">
+                            <!-- سيتم تحميل المحتوى ديناميكياً -->
+                        </div>
+                        
+                        <!-- إدارة الأراضي -->
+                        <div id="lands" class="section">
+                            <!-- سيتم تحميل المحتوى ديناميكياً -->
+                        </div>
+                        
+                        <!-- إدارة القطع -->
+                        <div id="plots" class="section">
+                            <!-- سيتم تحميل المحتوى ديناميكياً -->
+                        </div>
+                        
+                        <!-- إدارة العملاء -->
+                        <div id="customers" class="section">
+                            <!-- سيتم تحميل المحتوى ديناميكياً -->
+                        </div>
+                        
+                        <!-- إدارة المبيعات -->
+                        <div id="sales" class="section">
+                            <!-- سيتم تحميل المحتوى ديناميكياً -->
+                        </div>
+                        
+                        <!-- إدارة المصروفات -->
+                        <div id="expenses" class="section">
+                            <!-- سيتم تحميل المحتوى ديناميكياً -->
+                        </div>
+                        
+                        <!-- التقارير -->
+                        <div id="reports" class="section">
+                            <!-- سيتم تحميل المحتوى ديناميكياً -->
+                        </div>
+                        
+                        <!-- الخرائط والمخططات -->
+                        <div id="maps" class="section">
+                            <!-- سيتم تحميل المحتوى ديناميكياً -->
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal للإضافة والتعديل -->
+    <div class="modal fade" id="dataModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">إضافة جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- سيتم تحميل المحتوى ديناميكياً -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Leaflet JS for Maps -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Custom JS -->
+    <script src="js/database.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/lands.js"></script>
+    <script src="js/plots.js"></script>
+    <script src="js/customers.js"></script>
+    <script src="js/sales.js"></script>
+    <script src="js/expenses.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/maps.js"></script>
+    <script src="js/advanced-features.js"></script>
+</body>
+</html>
